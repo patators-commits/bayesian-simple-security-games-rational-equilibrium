@@ -20,7 +20,7 @@ abbrev H (g : GameInput) := Fin g.numTypes
 
 noncomputable section
 
-private theorem clearing {I : Type} [Fintype I] [Nonempty I]
+theorem clearing {I : Type} [Fintype I] [Nonempty I]
     (F : (I → ℝ) → I → ℝ)
     (cf : ∀ i, Continuous fun x => F x i)
     (mono : ∀ x y : I → ℝ, x ≤ y → ∀ i, x i = y i → F x i ≤ F y i)
@@ -169,7 +169,7 @@ def M (g : GameInput) (a : H g → T g → ℝ) (i : T g) : ℝ :=
 def G (g : GameInput) (a : H g → T g → ℝ) (i : T g) : ℝ :=
   M g a i * ((g.defenderPayoff i).2 - (g.defenderPayoff i).1 : ℝ)
 
-private theorem smooth (g : GameInput) (hg : g.Valid) (e : ℝ) (he : 0 < e) :
+theorem smooth (g : GameInput) (hg : g.Valid) (e : ℝ) (he : 0 < e) :
     ∃ (x : T g → ℝ) (a : H g → T g → ℝ),
       x ∈ Set.Icc 0 1 ∧ (∑ i, x i) = (g.1 : ℝ) ∧
       a ∈ Set.Icc 0 1 ∧ (∀ θ, ∑ i, a θ i = 1) ∧
@@ -293,12 +293,12 @@ private theorem smooth (g : GameInput) (hg : g.Valid) (e : ℝ) (he : 0 < e) :
     rw [div_mul_eq_mul_div, div_le_iff₀ (dp x θ), mul_comm e]
     exact (div_le_iff₀ he).mp hq
 
-private def eps (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
+def eps (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
 
-private theorem eps_lim : Tendsto eps atTop (𝓝 0) :=
+theorem eps_lim : Tendsto eps atTop (𝓝 0) :=
   tendsto_one_div_add_atTop_nhds_zero_nat
 
-private theorem real_solution (g : GameInput) (hg : g.Valid) :
+theorem real_solution (g : GameInput) (hg : g.Valid) :
     ∃ (x : T g → ℝ) (a : H g → T g → ℝ),
       x ∈ Set.Icc 0 1 ∧ (∑ i, x i) = (g.1 : ℝ) ∧
       a ∈ Set.Icc 0 1 ∧ (∀ θ, ∑ i, a θ i = 1) ∧
@@ -358,7 +358,7 @@ private theorem real_solution (g : GameInput) (hg : g.Valid) :
       (xi j).eventually (eventually_lt_nhds hj)] with n hni hnj
     exact (h (φ n)).2.2.2.2.2 i j hni hnj
 
-private theorem projections :
+theorem projections :
     ∃ L : ℕ → ℝ →ₗ[ℚ] ℚ,
       (∀ᶠ n in atTop, L n 1 = 1) ∧
       ∀ x y : ℝ, x ≤ y → ∀ᶠ n in atTop, L n x ≤ L n y := by
@@ -408,7 +408,7 @@ private theorem projections :
     change (P n 1)⁻¹ * P n x ≤ (P n 1)⁻¹ * P n y
     exact mul_le_mul_of_nonneg_left (sub_pos.mp hp).le (inv_pos.mpr hn).le
 
-private theorem lookup {α : Type} {n : ℕ} (f : Fin n → α) (d : α) (i : Fin n) :
+theorem lookup {α : Type} {n : ℕ} (f : Fin n → α) (d : α) (i : Fin n) :
     (List.ofFn f)[i.val]?.getD d = f i := by
   rw [List.getElem?_eq_getElem (by simp)]
   simp
@@ -489,10 +489,10 @@ theorem rational_solution (g : GameInput) (hg : g.Valid) :
 
 end
 
-private def readRat (z : ℕ) : ℚ :=
+def readRat (z : ℕ) : ℚ :=
   ((z.unpair.1.unpair.1 : ℚ) - z.unpair.1.unpair.2) / z.unpair.2
 
-private theorem readRat_surjective : Function.Surjective readRat := by
+theorem readRat_surjective : Function.Surjective readRat := by
   intro q
   refine ⟨Nat.pair (Nat.pair q.num.toNat (-q.num).toNat) q.den, ?_⟩
   have h : (q.num.toNat : ℤ) - ((-q.num).toNat : ℤ) = q.num := by omega
@@ -500,14 +500,14 @@ private theorem readRat_surjective : Function.Surjective readRat := by
   push_cast at hh
   simp only [readRat, Nat.unpair_pair, hh, Rat.num_div_den]
 
-private def readVec {α : Type} (d : ℕ → α) : ℕ → ℕ → List α
+def readVec {α : Type} (d : ℕ → α) : ℕ → ℕ → List α
   | 0, _ => []
   | n + 1, z => d z.unpair.1 :: readVec d n z.unpair.2
 
-private def readList {α : Type} (d : ℕ → α) (z : ℕ) : List α :=
+def readList {α : Type} (d : ℕ → α) (z : ℕ) : List α :=
   readVec d z.unpair.1 z.unpair.2
 
-private theorem readList_surjective {α : Type} (d : ℕ → α)
+theorem readList_surjective {α : Type} (d : ℕ → α)
     (hd : Function.Surjective d) : Function.Surjective (readList d) := by
   intro xs
   have aux (ys : List α) : ∃ z, readVec d ys.length z = ys := by
