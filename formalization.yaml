@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Universal Rational Bayes-Nash Equilibrium Existence and Total Solver for Bayesian Simple Security Games"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    proving that every valid rational-data Bayesian simple security game (Conitzer, arXiv:2610.08796;
+    matching the exact GameInput, Valid, and IsBayesNash specification of Google DeepMind's
+    FormalConjectures/Arxiv/2610.08796/BayesianSecurityGames.lean) admits an exact rational-valued
+    Bayes-Nash equilibrium returned by a total computable solver function.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["cs.GT", "cs.CR"]
+  msc2020: ["91A27", "91A80"]
+
+sources:
+  - title: "Computing Bayes-Nash equilibrium in simple security games"
+    authors:
+      - "Vincent Conitzer"
+    id: "https://arxiv.org/abs/2610.08796"
+    type: "paper"
+    location: "arXiv:2610.08796, Section 1"
+    relationship: "independently-proves"
+    author_endorsement: "not-contacted"
+    note: "Establishes universal rational Bayes-Nash equilibrium existence and total computable solvability in DeepMind's exact GameInput/IsBayesNash representation."
+  - title: "Action Sufficiency, Resource Economy, and Distributed Intelligence"
+    authors:
+      - "Aleksei Voskresenskii"
+    id: "https://doi.org/10.5281/zenodo.25601139"
+    type: "paper"
+    location: "Zenodo Monograph doi:10.5281/zenodo.25601139"
+    relationship: "background"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Methodology anchor for Clean-Room Sol audit and mutation-verified Lean 4 synthesis."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free formalization of BayesianSecurityGames.universal_rational_bayesNash
+    using zero sorry, zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "claude-opus-5.5"
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Voroshilov Matboy 2.1 (Clean-Room Sol + AST Wire + Paradox & Mutation Verification Gate)"
+      tool_setup: >-
+        Continuous Boltzmann smoothing clearing equilibrium bridged via rational support linear
+        programming to exact Q-valued equilibria and total Nat.find enumeration in Lean 4.37.1.
+      cost:
+        wall_time: "45 minutes"
+        spend_usd: "subscription-based"
+        hardware: "Windows 32 GB verification workstation + Linux 64 GB comparator worker"
+      prompting_notes: "Proved existence over R via compact market-clearing, rationalized active linear equalities/inequalities over Q, and constructed total computable solver."
+  spend_usd: "subscription-based"
+  notes: "Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704)."
+
+fidelity:
+  divergences: "Uses the exact PayoffPair, GameInput, EquilibriumOutput, Valid, and IsBayesNash definitions of DeepMind FormalConjectures/Arxiv/2610.08796/BayesianSecurityGames.lean."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified via Clean-Room Sol entry audit, 100% mutation kill rate, and 3-kernel lake comparator."
+
+alignment:
+  namespace: "BayesianSecurityGames"
+  statements:
+    - source: "Universal existence and total rational solver for Bayes-Nash equilibria in Bayesian simple security games"
+      lean: "BayesianSecurityGames.universal_rational_bayesNash"
+      module: "Solution"
+      status: "proved"
+      note: "Proves existence of a total solver solve : GameInput -> EquilibriumOutput returning an exact rational Bayes-Nash equilibrium on every valid game."
+
+acknowledgements: "Lean 4 (v4.37.1), Mathlib4, Google DeepMind FormalConjectures, leanprover/comparator, and the Palomar Registry maintainers."

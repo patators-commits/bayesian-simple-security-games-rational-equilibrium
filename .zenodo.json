@@ -1,0 +1,32 @@
+{
+  "title": "Universal Rational Bayes-Nash Equilibrium Existence and Total Solver for Bayesian Simple Security Games",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) proving that every valid rational Bayesian simple security game (Conitzer, arXiv:2610.08796; Google DeepMind FormalConjectures) admits an exact rational-valued Bayes-Nash equilibrium returned by a total computable solver.</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "AI cybersecurity",
+    "Bayesian security games",
+    "Bayes-Nash equilibrium",
+    "algorithmic game theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/bayesian-simple-security-games-rational-equilibrium",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
